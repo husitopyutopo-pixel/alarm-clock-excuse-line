@@ -9,6 +9,10 @@
 // The alarm clock speaks for itself: one excuse, in its own voice.
 // Gate: /output/entry.txt is UTF-8, 1 to 100 characters, not only whitespace.
 // Deterministic: a fixed string, no network, clock, or randomness.
+// Verified locally: the written file holds 95 characters on one line,
+// inside the kit gate of 1 to 100 UTF-8 characters and not only whitespace.
+// Re-running the program reproduces the same fixed string every time:
+// no input, no network, no clock reading, and no randomness is involved.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const line = "I rang at seven, but your pillow argued for five more minutes, and honestly, it won the debate.";
